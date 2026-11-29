@@ -1,43 +1,41 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#171326">
-<meta name="description" content="مساحة صغيرة مليانة تفاصيل حلوة لشوشو">
-<title>عالم شوشو ♡</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#090d1c"><title>القضية 29 — سر شوشو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"}}</script>
 </head>
 <body>
-<div id="app">
-<header class="topbar"><a class="brand" href="#" aria-label="الرئيسية"><span class="brand-mark">♡</span><span><b>عالم شوشو</b><small>مساحتك الحلوة</small></span></a><div class="top-actions"><span class="streak" id="streak">✦ 0</span><button class="icon-btn" id="soundBtn" aria-label="الصوت">♫</button></div></header>
-<main id="home" class="page">
-<section class="welcome panel">
-<div class="welcome-copy"><span class="eyebrow">A LITTLE WORLD FOR YOU</span><h1>أهلا يا <em>شوشو</em> ♡</h1><p>كل زاوية هون معمولة عشان تسرق منك ابتسامة صغيرة</p><div class="welcome-meta"><span>✦ عالمك الخاص</span><span>♡ مصنوع بحب</span></div></div>
-<div class="welcome-art"><div class="orb orb-one">♡</div><div class="orb orb-two">✦</div><div class="orb orb-three">☾</div><div class="art-flower">✿</div></div>
+<main id="game">
+<canvas id="world"></canvas>
+<div class="vignette"></div>
+<header class="hud">
+ <div class="brand"><span class="brand-symbol">✧</span><span><b>القضية 29</b><small>سر شوشو · ملف مغامرة سري</small></span></div>
+ <div class="hud-right"><div class="chip">✦ <b id="score">0</b><small> نقطة</small></div><button id="mapBtn" class="glass">⌖ خريطة العالم</button></div>
+</header>
+<div class="objective"><i></i><span><small>المهمة النشطة</small><b id="objective">استكشفي الجزيرة وابحثي عن أول ذكرى</b></span></div>
+<div id="zone" class="zone"><small>الفصل الأول</small><b>جزيرة البداية</b></div>
+<div class="hint hidden" id="hint">اقتربي من البلورة واضغطي تفاعل</div>
+<div class="bottom"><div class="progressbox"><div><span>ملف القضية</span><b id="progressText">0 / 23</b></div><div class="bar"><i id="bar"></i></div></div><div class="bag"><span>🎒</span><b id="evidence">0</b><small>أدلة</small></div></div>
+<div class="controls"><div id="joy" class="joy"><i id="stick"></i><span class="joy-label">تحركي</span></div><div class="actions"><button id="jump"><span>↟</span><small>قفز</small></button><button id="interact"><span>✧</span><small>تفاعل</small></button></div></div>
+<section id="dialog" class="overlay hidden"><article class="card"><button id="close" class="close">×</button><div id="icon" class="icon">✦</div><small id="eyebrow" class="gold">ملف سري</small><h2 id="title"></h2><p id="story"></p><div id="choices" class="choices"></div><button id="action" class="primary hidden">متابعة ←</button></article></section>
+<section id="map" class="overlay hidden"><article class="card mapcard"><button id="mapClose" class="close">×</button><small class="gold">أطلس القضية 29</small><h2>خريطة العوالم</h2><p>كل منطقة تخفي دليلين — افتحيها بالتتابع واكتشفي القصة</p><div id="islands" class="islands"></div></article></section>
+<section id="start" class="start">
+ <div class="start-stars"></div><div class="start-panel">
+  <div class="start-top"><span class="file-stamp">CLASSIFIED</span><span class="case-number">CASE FILE <b>29</b></span></div>
+  <div class="emblem"><span>29</span><i>✧</i></div>
+  <small class="gold">A MYSTERY MADE JUST FOR YOU</small>
+  <h1>القضية <em>29</em><br><span>سر شوشو</span></h1>
+  <p>رسالة غامضة فتحت بوابة لعالم من الجزر<br>كل جزيرة تخبئ ذكرى وكل دليل يقربك من الحقيقة</p>
+  <div class="start-stats"><span>11 منطقة غامضة</span><i></i><span>22 لغز ودليل</span><i></i><span>نهاية سرية</span></div>
+  <button id="begin" class="primary begin-btn">ابدئي التحقيق <span>←</span></button>
+  <div class="start-bottom"><span>✦ مغامرة ثلاثية الأبعاد</span><span>صُنعت لشوشو بحب ♡</span></div>
+ </div>
+ <div class="start-decoration decor-a">✧</div><div class="start-decoration decor-b">29</div>
 </section>
-<section class="daily panel"><div class="section-head"><div><span class="eyebrow">TODAY'S LITTLE NOTE</span><h2>رسالة اليوم</h2></div><span class="tag">لك وحدك</span></div><p id="dailyMessage" class="daily-message"></p><div class="daily-foot"><span id="todayDate"></span><button class="text-btn" id="newDaily">رسالة ثانية ↻</button></div></section>
-<section class="section-block"><div class="section-head"><div><span class="eyebrow">EXPLORE YOUR WORLD</span><h2>اختاري وين نروح؟</h2></div><span class="tiny-count">01 — 08</span></div>
-<div class="feature-grid">
-<button class="feature feature-3d" data-open="world"><span class="feature-icon">🌷</span><span class="feature-copy"><b>حديقة شوشو 3D</b><small>ادخلي عالمك واجمعي القلوب</small></span><span class="feature-arrow">↗</span><i class="feature-glow"></i></button>
-<button class="feature feature-memory" data-open="memories"><span class="feature-icon">📮</span><span class="feature-copy"><b>صندوق الرسائل</b><small>رسائل صغيرة تفتح بالمزاج</small></span><span class="feature-arrow">↗</span></button>
-<button class="feature feature-game" data-open="match"><span class="feature-icon">🧩</span><span class="feature-copy"><b>لعبة الذاكرة</b><small>طابقي الرموز بأقل محاولات</small></span><span class="feature-arrow">↗</span></button>
-<button class="feature feature-wheel" data-open="wheel"><span class="feature-icon">🎡</span><span class="feature-copy"><b>عجلة المفاجآت</b><small>لفّي وشوفي شو طالعلك</small></span><span class="feature-arrow">↗</span></button>
-<button class="feature feature-quiz" data-open="quiz"><span class="feature-icon">💌</span><span class="feature-copy"><b>قديش بتعرفيني؟</b><small>أسئلة من حكايتنا</small></span><span class="feature-arrow">↗</span></button>
-<button class="feature feature-mood" data-open="mood"><span class="feature-icon">☁️</span><span class="feature-copy"><b>جزيرة المزاج</b><small>اختاري شعورك وخلي الباقي علينا</small></span><span class="feature-arrow">↗</span></button>
-<button class="feature feature-stars" data-open="stars"><span class="feature-icon">✨</span><span class="feature-copy"><b>أمنيات تحت النجوم</b><small>اجمعي أمنياتنا وحدة وحدة</small></span><span class="feature-arrow">↗</span></button>
-<button class="feature feature-letter" data-open="letter"><span class="feature-icon">🫶</span><span class="feature-copy"><b>رسالة من محمد</b><small>افتحيها وقت ما تحتاجي حنية</small></span><span class="feature-arrow">↗</span></button>
-</div></section>
-<section class="quote-panel"><span>“</span><p>مش لازم يكون اليوم مميز عشان يكون فيه شيء حلو<br>أحيانا وجودك لحاله بكفي</p><small>— من قلبي إلك</small></section>
-<footer>صُنعت تفاصيل هالعالم بحب <span>♡</span> · 29</footer>
+<div id="loading" class="loading">نفتح بوابة القضية 29... <i></i></div>
 </main>
-<section id="featurePage" class="page feature-page hidden"><button class="back-btn" id="backHome">← رجوع للعالم</button><div id="featureContent"></div></section>
-<section id="worldRoot" class="world-root hidden"></section>
-<div id="toast" class="toast hidden"></div>
-</div>
-<script type="module" src="./src/lobby.js"></script>
+<script type="module" src="./src/main.js"></script>
 </body></html>
