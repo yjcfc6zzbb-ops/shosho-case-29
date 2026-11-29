@@ -14,12 +14,12 @@ root.innerHTML=`
 const $=id=>root.querySelector('#'+id),canvas=$('wCanvas');
 const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 const renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'low-power'});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?.78:.95));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile ? 0.78 : 0.95));
 renderer.setSize(innerWidth,innerHeight,false);
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.setClearColor(0x8cb6c5,1);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9cc9d1);scene.fog=new THREE.Fog(0x9cc9d1,42,90);
-const camera=new THREE.PerspectiveCamera(52,innerWidth/innerHeight,.1,130);
+const camera=new THREE.PerspectiveCamera(52,innerWidth/innerHeight,.1,130);camera.position.set(10,11,14);camera.lookAt(0,1,0);
 const hemi=new THREE.HemisphereLight(0xffe8ef,0x53775b,2.1);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffe4c9,1.8);sun.position.set(-15,28,14);scene.add(sun);
 const ocean=new THREE.Mesh(new THREE.PlaneGeometry(180,180),new THREE.MeshBasicMaterial({color:0x4f9dad}));ocean.rotation.x=-Math.PI/2;ocean.position.y=-1.8;scene.add(ocean);
@@ -47,11 +47,11 @@ const heartGeo=new THREE.ExtrudeGeometry(heartShape,{depth:.18,bevelEnabled:true
 const hearts=[],heartMat=new THREE.MeshStandardMaterial({color:0xff9ec7,emissive:0xb93675,emissiveIntensity:.7,roughness:.28,metalness:.08});
 for(let i=0;i<12;i++){const a=i*2.4,r=8+(i%4)*3.1;const h=new THREE.Mesh(heartGeo,heartMat);h.position.set(Math.cos(a)*r,1.65+(i%3)*.35,Math.sin(a)*r);h.scale.setScalar(.58);h.rotation.y=a;island.add(h);hearts.push({mesh:h,base:h.position.y,found:false,phase:i*.8})}
 const sparkleGeo=new THREE.BufferGeometry(),sparklePos=[];for(let i=0;i<110;i++)sparklePos.push((Math.random()-.5)*65,Math.random()*18+3,(Math.random()-.5)*65);sparkleGeo.setAttribute('position',new THREE.Float32BufferAttribute(sparklePos,3));const sparkles=new THREE.Points(sparkleGeo,new THREE.PointsMaterial({color:0xfff0da,size:.35,sizeAttenuation:true}));scene.add(sparkles);
-let running=false,disposed=false,frame=0,found=0,joy={x:0,y:0},jump=0,last=0;
+let running=false,disposed=false,frame=0,found=0,joy={x:0,y:0},jump=0,last=0,rewarded=false;
 const clock=new THREE.Clock();
 function setProgress(){$('wProgress').textContent='♡ '+found+' / 12';$('wTask').textContent=found===12?'اكتملت الجولة — يا بطلة!':'اجمعي القلوب الوردية المنتشرة بالحديقة'}
 function reset(){found=0;hearts.forEach(h=>{h.found=false;h.mesh.visible=true});setProgress();$('wWin').classList.add('hidden');$('wIntro').classList.remove('hidden');avatar.position.set(0,0,0)}
-function collect(){for(const h of hearts){if(h.found)continue;const dx=avatar.position.x-h.mesh.position.x,dz=avatar.position.z-h.mesh.position.z;if(dx*dx+dz*dz<2.5){h.found=true;h.mesh.visible=false;found++;setProgress();if(found===12){$('wWin').classList.remove('hidden');running=false}}}}
+function collect(){for(const h of hearts){if(h.found)continue;const dx=avatar.position.x-h.mesh.position.x,dz=avatar.position.z-h.mesh.position.z;if(dx*dx+dz*dz<2.5){h.found=true;h.mesh.visible=false;found++;setProgress();if(found===12){$('wWin').classList.remove('hidden');running=false;if(!rewarded){rewarded=true;try{const k='shosho-world-v2',d=JSON.parse(localStorage.getItem(k)||'{}');d.stars=(d.stars||0)+12;localStorage.setItem(k,JSON.stringify(d))}catch{}}}}}}
 function resize(){if(disposed)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?.78:.95));renderer.setSize(innerWidth,innerHeight,false)}
 window.addEventListener('resize',resize);
 function animate(t){if(disposed)return;frame=requestAnimationFrame(animate);if(!running||t-last<32)return;last=t;const dt=Math.min(clock.getDelta(),.05),time=clock.elapsedTime;
